@@ -417,26 +417,42 @@ function cells(){
 }
 
 /* ---------- МОЙ ДЕНЬ: ПИСЬМА ---------- */
+
 function dayView(openD){
  if(openD===undefined) openD=Math.min(unlocked(),21);
  const un=unlocked();
  let env='';
+
  for(let d=1;d<=21;d++){
-   const isLocked=d>un, isToday=d===Math.min(dayNum(u().start)+1,21);
-   if(isLocked){env+=`<div class="envelope locked"><div class="env-top"><div class="env-num">${String(d).padStart(2,'0')}</div><div class="env-sub">откроется позже 🔒</div></div></div>`;continue;}
+   const isLocked=d>un;
+   const isToday=d===Math.min(dayNum(u().start)+1,21);
+
+   if(isLocked){
+     env+=`<div class="envelope locked">
+       <div class="env-top">
+         <div class="env-num">${String(d).padStart(2,'0')}</div>
+         <div class="env-sub">откроется позже 🔒</div>
+       </div>
+     </div>`;
+     continue;
+   }
+
    const isOpen=d===openD;
+
    env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}">
      <div class="env-top" onclick="dayView(${isOpen?-1:d})">
-       <div class="env-flap"></div><div class="seal">${String(d).padStart(2,'0')}</div>
+       <div class="env-flap"></div>
+       <div class="seal">${String(d).padStart(2,'0')}</div>
        <div class="env-num">${esc(CONTENT[d-1].t)}</div>
        <div class="env-sub">${dstr(u().start+(d-1)*864e5)}${d===un?' · сегодня':''}</div>
      </div>
      ${isOpen?letter(d):''}
    </div>`;
  }
+
  return cells()+env+`<div class="nav-days center no-print">Открыто дней: ${un} из 21</div>`;
 }
-function letter(d){
+
  const r=u().reports[d]||{checks:[],comment:''};
  const un=unlocked();
  let chks='';
