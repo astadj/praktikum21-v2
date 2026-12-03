@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практикум «Постоянство в малом»</title>
+<style>
+  :root{
+    --bg:#F7F1E6;
+    --card:#FFFFFF;
+    --gold:#C3A470;
+    --gold-dark:#A98A54;
+    --gold-soft:#EADFC9;
+    --text:#5D564C;
+    --heading:#4A443B;
+    --muted:#9A9184;
+    --line:#E9E0D0;
+    --ok:#8A9B6E;
+    --danger:#C07A6B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--text);min-height:100vh}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+  h1{color:var(--heading);font-weight:normal;letter-spacing:.5px}
+  h2{color:var(--heading);font-weight:normal;margin-bottom:14px}
+  .num{font-family:Georgia,serif;color:var(--gold);font-size:34px}
+  header.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .brand{font-size:24px;color:var(--heading)}
+  .brand small{display:block;font-size:13px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(120,100,60,.06)}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  nav.tabs button{background:transparent;border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:24px;cursor:pointer;font-family:inherit;font-size:14px}
+  nav.tabs button.active{background:var(--gold);border-color:var(--gold);color:#fff}
+  button.btn{background:var(--gold);color:#fff;border:none;padding:11px 22px;border-radius:26px;cursor:pointer;font-family:inherit;font-size:15px;letter-spacing:.3px}
+  button.btn:hover{background:var(--gold-dark)}
+  button.ghost{background:transparent;color:var(--gold-dark);border:1px solid var(--gold-soft);padding:8px 16px;border-radius:22px;cursor:pointer;font-family:inherit;font-size:13px}
+  button.mini{background:transparent;border:1px solid var(--line);color:var(--muted);padding:5px 12px;border-radius:16px;cursor:pointer;font-size:12px;font-family:inherit}
+  button.mini:hover{color:var(--danger);border-color:var(--danger)}
+  input,textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;color:var(--heading);background:#FFFDF8}
+  input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+  textarea{min-height:110px;resize:vertical}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;letter-spacing:.4px}
+  .muted{color:var(--muted);font-size:14px}
+  .center{text-align:center}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:var(--muted);font-weight:normal;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:13px;letter-spacing:.4px}
+  td{padding:9px 6px;border-bottom:1px solid #F2EBDE;vertical-align:top}
+  code.code{font-size:15px;color:var(--gold-dark);letter-spacing:1px}
+  /* auth */
+  .auth{max-width:420px;margin:8vh auto 0}
+  /* tracker */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+  .stat .big{font-size:34px;color:var(--gold);font-family:Georgia,serif}
+  .stat .lbl{font-size:13px;color:var(--muted);margin-top:4px}
+  .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
+  .day{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:#FFFDF8;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--muted);cursor:pointer;font-family:Georgia,serif}
+  .day.done{background:var(--gold);border-color:var(--gold);color:#fff}
+  .day.today{border-color:var(--gold-dark);box-shadow:0 0 0 2px var(--gold-soft)}
+  .day.locked{opacity:.4;cursor:not-allowed}
+  .bar{height:8px;background:var(--gold-soft);border-radius:6px;overflow:hidden;margin:10px 0}
+  .bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+  /* azkar */
+  .az{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid #F2EBDE}
+  .az input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold);flex-shrink:0;margin-top:2px}
+  .az.done span{color:var(--muted);text-decoration:line-through}
+  /* print */
+  @media print{
+    body{background:#fff}
+    .no-print{display:none!important}
+    .card{border:none;box-shadow:none;padding:6px}
+    .ptable td,.ptable th{border:1px solid #999;padding:8px}
+  }
+  .lockbox{text-align:center;padding:30px 10px}
+  .lock{font-size:44px;color:var(--gold)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--heading);color:#fff;padding:12px 24px;border-radius:24px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ЭКРАН ВХОДА -->
+<div id="authView" class="auth" style="display:none">
+  <div class="center" style="margin-bottom:26px">
+    <div class="num">✦</div>
+    <h1>Практикум «Постоянство в малом»</h1>
+    <div class="muted" style="margin-top:6px">21 день · привычки, азкары, отчёты</div>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:14px;gap:8px">
+      <button class="ghost" id="tabLogin" onclick="authTab('login')">Вход</button>
+      <button class="ghost" id="tabReg" onclick="authTab('reg')">Регистрация по коду</button>
+    </div>
+    <div id="loginForm">
+      <label>Логин</label><input id="liLogin">
+      <label>Пароль</label><input id="liPass" type="password">
+      <div style="margin-top:16px"><button class="btn" style="width:100%" onclick="doLogin()">Войти</button></div>
+    </div>
+    <div id="regForm" style="display:none">
+      <label>Логин</label><input id="rgLogin">
+      <label>Пароль</label><input id="rgPass" type="password">
+      <label>Код доступа (выдаётся после оплаты)</label><input id="rgCode" placeholder="XXXX-XXXX">
+      <div style="margin-top:16px"><button class="btn" style="width:100%" onclick="doReg()">Начать практикум</button></div>
+    </div>
+    <div id="authMsg" class="muted" style="margin-top:12px;color:var(--danger)"></div>
+  </div>
+  <div class="center"><button class="mini no-print" onclick="adminLogin()">Режим организатора</button></div>
+</div>
+
+<!-- ОСНОВНОЙ ИНТЕРФЕЙС -->
+<div id="appView" style="display:none">
+  <header class="top">
+    <div class="brand">Практикум «Постоянство в малом»<small>21 день вместе</small></div>
+    <div class="row">
+      <span class="muted" id="whoami"></span>
+      <button class="mini" onclick="logout()">Выйти</button>
+    </div>
+  </header>
+  <nav class="tabs no-print" id="userNav">
+    <button data-v="day" class="active" onclick="show('day')">Мой день</button>
+    <button data-v="track" onclick="show('track')">Трекер</button>
+    <button data-v="azkar" onclick="show('azkar')">Азкары</button>
+    <button data-v="books" onclick="show('books')">Книги</button>
+    <button data-v="print" onclick="show('print')">Печать</button>
+  </nav>
+  <div id="viewDay"></div>
+  <div id="viewTrack" style="display:none"></div>
+  <div id="viewAzkar" style="display:none"></div>
+  <div id="viewBooks" style="display:none"></div>
+  <div id="viewPrint" style="display:none"></div>
+
+  <!-- ОРГАНИЗАТОР -->
+  <div id="adminBlock" style="display:none;margin-top:26px">
+    <h2>Организатор</h2>
+    <nav class="tabs">
+      <button data-a="codes" class="active" onclick="showA('codes')">Коды</button>
+      <button data-a="tasks" onclick="showA('tasks')">Задания</button>
+      <button data-a="azkars" onclick="showA('azkars')">Азкары</button>
+      <button data-a="books" onclick="showA('books')">Книги</button>
+      <button data-a="users" onclick="showA('users')">Участники</button>
+    </nav>
+    <div id="aCodes"></div>
+    <div id="aTasks" style="display:none"></div>
+    <div id="aAzkars" style="display:none"></div>
+    <div id="aBooks" style="display:none"></div>
+    <div id="aUsers" style="display:none"></div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= НАСТРОЙКИ ================= */
+const ADMIN_PASS = 'praktikum-2024'; // ← смени пароль организатора здесь
+const DB = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
+  set(k,v){ localStorage.setItem(k,JSON.stringify(v)) }
+};
+if(!DB.get('p21_codes')) DB.set('p21_codes',{});
+if(!DB.get('p21_users')) DB.set('p21_users',{});
+if(!DB.get('p21_tasks')){
+  const t={};
+  for(let i=1;i<=21;i++) t[i]={desc:'Описание дня появится здесь после наполнения организатором.',task:'Задание дня появится здесь.'};
+  DB.set('p21_tasks',t);
+}
+if(!DB.get('p21_azM')) DB.set('p21_azM',['Тасбих: 33 раза','Такбир: 33 раза','Тахлиль: 33 раза','Дуа после намаза']);
+if(!DB.get('p21_azE')) DB.set('p21_azE',['Тасбих: 33 раза','Такбир: 33 раза','Тахлиль: 33 раза','Дуа перед сном']);
+if(!DB.get('p21_books')) DB.set('p21_books',[
+  {title:'Прекрасные имена Всевышнего',url:''},
+  {title:'Как провести Рамадан',url:''}
+]);
+
+let session = DB.get('p21_session',null);
+let isAdmin = DB.get('p21_admin',false);
+let curDay = 1;
+
+/* ================= ХЕЛПЕРЫ ================= */
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function today(){ return new Date().toISOString().slice(0,10); }
+function dayNum(joined){
+  const d1=new Date(joined+'T00:00:00'), d2=new Date(today()+'T00:00:00');
+  return Math.min(21, Math.max(1, Math.floor((d2-d1)/86400000)+1));
+}
+function fmt(d){ const x=new Date(d+'T00:00:00'); return x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}); }
+function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+
+/* ================= АВТОРИЗАЦИЯ ================= */
+function authTab(t){
+  document.getElementById('loginForm').style.display = t==='login'?'block':'none';
+  document.getElementById('regForm').style.display = t==='reg'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('active',t==='login');
+  document.getElementById('tabReg').classList.toggle('active',t==='reg');
+}
+function doLogin(){
+  const u=DB.get('p21_users',{}), l=document.getElementById('liLogin').value.trim(), p=document.getElementById('liPass').value;
+  if(!u[l]||u[l].pass!==p){ document.getElementById('authMsg').textContent='Неверный логин или пароль'; return; }
+  session=l; DB.set('p21_session',l); enter();
+}
+function doReg(){
+  const u=DB.get('p21_users',{}), c=DB.get('p21_codes',{});
+  const l=document.getElementById('rgLogin').value.trim(), p=document.getElementById('rgPass').value, code=document.getElementById('rgCode').value.trim().toUpperCase();
+  const msg=document.getElementById('authMsg');
+  if(!l||!p){ msg.textContent='Заполните логин и пароль'; return; }
+  if(u[l]){ msg.textContent='Такой логин уже занят'; return; }
+  if(!c[code]){ msg.textContent='Код не найден. Проверьте написание.'; return; }
+  if(c[code].used){ msg.textContent='Код уже использован. Запросите новый у организатора.'; return; }
+  c[code]={used:true,usedBy:l}; DB.set('p21_codes',c);
+  u[l]={pass:p,code:code,joined:today(),reports:{},azM:{},azE:{}}; DB.set('p21_users',u);
+  session=l; DB.set('p21_session',l); enter();
+}
+function adminLogin(){
+  const p=prompt('Пароль организатора:');
+  if(p===ADMIN_PASS){ isAdmin=true; DB.set('p21_admin',true); enter(); }
+  else if(p!==null) toast('Неверный пароль');
+}
+function logout(){ if(isAdmin){isAdmin=false;DB.set('p21_admin',false);} session=null; localStorage.removeItem('p21_session'); location.reload(); }
+
+function enter(){
+  document.getElementById('authView').style.display='none';
+  document.getElementById('appView').style.display='block';
+  if(isAdmin) document.getElementById('adminBlock').style.display='block';
+  const u=DB.get('p21_users',{})[session];
+  document.getElementById('whoami').textContent = u? ('Ассаляму алейкум, '+session+'!') : 'Режим организатора';
+  show('day'); renderAdmin();
+}
+
+/* ================= НАВИГАЦИЯ ================= */
+function show(v){
+  document.querySelectorAll('#userNav button').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  ['Day','Track','Azkar','Books','Print'].forEach(x=>{
+    document.getElementById('view'+x).style.display = (x.toLowerCase()===v)?'block':'none';
+  });
+  if(v==='day') renderDay(); if(v==='track') renderTrack(); if(v==='azkar') renderAzkar(); if(v==='books') renderBooks(); if(v==='print') renderPrint();
+}
+
+/* ================= МОЙ ДЕНЬ ================= */
+function renderDay(){
+  const u=DB.get('p21_users',{})[session]; if(!u) return;
+  const open=dayNum(u.joined), tasks=DB.get('p21_tasks',{});
+  const d=curDay, t=tasks[d]||{desc:'',task:''}, rep=u.reports[d];
+  const locked=d>open;
+  let dateStr = (new Date(new Date(u.joined+'T00:00:00').getTime()+(d-1)*86400000)).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+  let html=`<div class="card">
+    <div class="center"><div class="num">${String(d).padStart(2,'0')}</div>
+    <h2>День ${d} из 21 · ${dateStr}</h2></div>`;
+  if(locked){
+    html+=`<div class="lockbox"><div class="lock">✧</div>
+      <p class="muted">Этот день ещё закрыт.<br>Он откроется ${fmt(new Date(new Date(u.joined+'T00:00:00').getTime()+(d-1)*86400000).toISOString().slice(0,10))}. Маленькими шагами — к большим переменам.</p></div>`;
+  } else {
+    html+=`<div style="margin-top:12px"><h2>О чём этот день</h2><p style="line-height:1.6">${esc(t.desc).replace(/\n/g,'<br>')}</p></div>
+    <div style="margin-top:16px"><h2>Задание</h2><p style="line-height:1.6">${esc(t.task).replace(/\n/g,'<br>')}</p></div>
+    <div style="margin-top:16px">`;
+    if(rep){
+      html+=`<h2>Твой отчёт <span style="color:var(--ok)">✓</span></h2>
+      <div class="card" style="background:#FBF7EE;margin-top:8px">${esc(rep.text).replace(/\n/g,'<br>')}</div>
+      <button class="ghost" onclick="editReport()">Изменить отчёт</button>`;
+    } else {
+      html+=`<label>Отчёт о выполнении</label>
+      <textarea id="repText" placeholder="Как прошёл день? Что получилось, что было сложно?"></textarea>
+      <div style="margin-top:12px"><button class="btn" onclick="saveReport(${d})">Отправить отчёт</button></div>`;
+    }
+    html+=`</div>`;
+  }
+  html+=`<div class="row" style="margin-top:18px;justify-content:space-between">
+    <button class="ghost" onclick="goDay(-1)" ${d<=1?'disabled style="opacity:.4"':''}>← День ${d-1}</button>
+    <span class="muted">Открыто дней: ${open} из 21</span>
+    <button class="ghost" onclick="goDay(1)" ${d>=21||d>=open?'disabled style="opacity:.4"':''}>День ${d+1} →</button>
+  </div></div>`;
+  document.getElementById('viewDay').innerHTML=html;
+}
+function goDir(n){ curDay=Math.min(21,Math.max(1,curDay+n)); renderDay(); }
+function goDay(n){ goDir(n); }
+function editReport(){ const u=DB.get('p21_users',{}); const rep=u[session].reports[curDay]; /* перерисуем форму */ 
+  const v=document.getElementById('viewDay'); delete u[session].reports[curDay+'_locked'];
+  DB.set('p21_users',u); renderDayEdit(rep);
+}
+function renderDayEdit(old){
+  const el=document.querySelector('#viewDay .card');
+  const box=el.querySelector('div[style*="margin-top:16px"]:last-of-type');
+  const u=DB.get('p21_users',{})[session];
+  document.getElementById('viewDay').innerHTML = document.getElementById('viewDay').innerHTML.replace(/<h2>Твой отчёт[\s\S]*?<\/div><\/div>/,'');
+  renderDay(); // простое решение: показываем форму снова
+  if(old&&old.text){ const ta=document.getElementById('repText'); if(ta) ta.value=old.text; }
+  const u2=DB.get('p21_users',{}); if(u2[session]&&old) u2[session].reports[curDay]=old; DB.set('p21_users',u2);
+}
+function saveReport(d){
+  const txt=document.getElementById('repText').value.trim();
+  if(!txt){ toast('Напишите хотя бы пару строк — это ваш дневник'); return; }
+  const u=DB.get('p21_users',{}); u[session].reports[d]={text:txt,date:today()}; DB.set('p21_users',u);
+  toast('Отчёт сохранён. Так держать! ✦'); renderDay();
+}
+
+/* ================= ТРЕКЕР ================= */
+function renderTrack(){
+  const u=DB.get('p21_users',{})[session]; if(!u) return;
+  const open=dayNum(u.joined);
+  const done=Object.keys(u.reports).filter(k=>k!=='_x').length;
+  let streak=0; for(let i=1;i<=open;i++){ if(u.reports[i]) streak++; else break; }
+  const pct=Math.round(done/21*100);
+  let cells='';
+  for(let i=1;i<=21;i++){
+    const cls = u.reports[i]?'done':(i===open?'today':(i>open?'locked':''));
+    cells+=`<div class="day ${cls}" title="День ${i}" onclick="${i<=open?`curDay=${i};show('day')`:''}">${u.reports[i]?'✓':i}</div>`;
+  }
+  const am=Object.values(u.azM).filter(Boolean).length, ae=Object.values(u.azE).filter(Boolean).length;
+  document.getElementById('viewTrack').innerHTML=`
+    <div class="stats">
+      <div class="stat"><div class="big">${done}</div><div class="lbl">дней пройдено</div></div>
+      <div class="stat"><div class="big">🔥 ${streak}</div><div class="lbl">серия без пропусков</div></div>
+      <div class="stat"><div class="big">${pct}%</div><div class="lbl">общий прогресс</div></div>
+    </div>
+    <div class="card"><h2>Карта 21 дня</h2><div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="days">${cells}</div></div>
+    <div class="card"><h2>Азкары</h2>
+      <p class="muted">Утренние отмечены: ${am} раз · Вечерние: ${ae} раз</p></div>`;
+}
+
+/* ================= АЗКАРЫ ================= */
+function renderAzkar(){
+  const u=DB.get('p21_users',{})[session]; if(!u) return;
+  const m=DB.get('p21_azM',[]), e=DB.get('p21_azE',[]);
+  const list=(arr,type)=>arr.map((x,i)=>`<div class="az ${u[type][i]?'done':''}">
+    <input type="checkbox" ${u[type][i]?'checked':''} onchange="az(${i},'${type}')"><span>${esc(x)}</span></div>`).join('');
+  document.getElementById('viewAzkar').innerHTML=`
+    <div class="card"><h2>Утренние азкары ☀</h2>${list(m,'azM')||'<p class="muted">Список пока пуст — организатор заполнит его в разделе «Азкары».</p>'}</div>
+    <div class="card"><h2>Вечерние азкары ☾</h2>${list(e,'azE')||'<p class="muted">Список пока пуст.</p>'}</div>`;
+}
+function az(i,type){ const u=DB.get('p21_users',{}); u[session][type][i]=!u[session][type][i]; DB.set('p21_users',u); renderAzkar(); }
+
+/* ================= КНИГИ ================= */
+function renderBooks(){
+  const b=DB.get('p21_books',[]);
+  document.getElementById('viewBooks').innerHTML = b.length? b.map(x=>`<div class="card row" style="justify-content:space-between">
+    <div><h2 style="margin-bottom:4px">📖 ${esc(x.title)}</h2><span class="muted">Электронная книга практикума</span></div>
+    ${x.url?`<a href="${esc(x.url)}" target="_blank"><button class="btn">Открыть</button></a>`:'<span class="muted">ссылка появится позже</span>'}
+  </div>`).join('') : '<div class="card"><p class="muted">Книги появятся здесь после наполнения организатором.</p></div>';
+}
+
+/* ================= ПЕЧАТЬ ================= */
+function renderPrint(){
+  let rows='';
+  for(let i=1;i<=21;i++) rows+=`<tr><td>${String(i).padStart(2,'0')}</td><td style="height:34px"></td><td></td><td></td><td></td></tr>`;
+  document.getElementById('viewPrint').innerHTML=`
+    <div class="card no-print"><h2>Трекер для распечатки</h2>
+      <p class="muted">Распечатайте и повесьте на видное место: отмечайте каждый пройденный день вручную — так мотивация держится крепче.</p>
+      <div style="margin-top:12px"><button class="btn" onclick="window.print()">Распечатать</button></div></div>
+    <div class="card ptable"><h2>Трекер 21 день</h2>
+      <table><tr><th>День</th><th>Задание выполнено</th><th>Утренние азкары</th><th>Вечерние азкары</th><th>Заметки</th></tr>${rows}</table>
+      <p class="muted" style="margin-top:10px">Имя: ______________________</p></div>`;
+}
+
+/* ================= ОРГАНИЗАТОР ================= */
+function showA(v){
+  document.querySelectorAll('#adminBlock nav button').forEach(b=>b.classList.toggle('active',b.dataset.a===v));
+  ['codes','tasks','azkars','books','users'].forEach(x=>{
+    document.getElementById('a'+x[0].toUpperCase()+x.slice(1)).style.display=(x===v)?'block':'none';
+  });
+}
+function renderAdmin(){
+  if(!isAdmin) return;
+  const c=DB.get('p21_codes',{});
+  // КОДЫ
+  document.getElementById('aCodes').innerHTML=`<div class="card">
+    <h2>Коды доступа</h2><p class="muted">Выдайте один код одному участнику после оплаты. Код сгорает после регистрации.</p>
+    <div class="row" style="margin-top:12px">
+      <input id="nCodes" type="number" value="5" min="1" max="200" style="width:90px">
+      <button class="btn" onclick="genCodes()">Сгенерировать коды</button>
+    </div>
+    <div style="margin-top:14px;max-height:320px;overflow:auto"><table>
+      <tr><th>Код</th><th>Статус</th><th></th></tr>
+      ${Object.entries(c).sort().map(([k,v])=>`<tr><td><code class="code">${k}</code></td>
+      <td>${v.used?'занят ('+esc(v.usedBy)+')':'свободен'}</td>
+      <td><button class="mini" onclick="delCode('${k}')">удалить</button></td></tr>`).join('')||'<tr><td colspan="3" class="muted">Пока нет ни одного кода</td></tr>'}
+    </table></div></div>`;
+  // ЗАДАНИЯ
+  const t=DB.get('p21_tasks',{});
+  document.getElementById('aTasks').innerHTML=`<div class="card"><h2>Задания дней</h2>
+    ${Array.from({length:21},(_,i)=>i+1).map(d=>`<div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #F2EBDE">
+      <div class="num" style="font-size:20px;margin-bottom:6px">День ${d}</div>
+      <label>Описание</label><textarea id="td${d}" style="min-height:60px">${esc(t[d]?.desc||'')}</textarea>
+      <label>Задание</label><textarea id="tt${d}" style="min-height:60px">${esc(t[d]?.task||'')}</textarea>
+    </div>`).join('')}
+    <button class="btn" onclick="saveTasks()">Сохранить все задания</button></div>`;
+  // АЗКАРЫ
+  const m=DB.get('p21_azM',[]), e=DB.get('p21_azE',[]);
+  document.getElementById('aAzkars').innerHTML=`<div class="card"><h2>Азкары</h2>
+    <label>Утренние (по одному в строке)</label><textarea id="azM">${esc(m.join('\n'))}</textarea>
+    <label>Вечерние (по одному в строке)</label><textarea id="azE">${esc(e.join('\n'))}</textarea>
+    <div style="margin-top:12px"><button class="btn" onclick="saveAz()">Сохранить списки</button></div></div>`;
+  // КНИГИ
+  const b=DB.get('p21_books',[]);
+  document.getElementById('aBooks').innerHTML=`<div class="card"><h2>Книги</h2>
+    ${b.map((x,i)=>`<div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <span>📖 ${esc(x.title)}</span><button class="mini" onclick="delBook(${i})">удалить</button></div>`).join('')}
+    <label>Название</label><input id="bkT"><label>Ссылка на PDF</label><input id="bkU" placeholder="https://...">
+    <div style="margin-top:12px"><button class="btn" onclick="addBook()">Добавить книгу</button></div></div>`;
+  // УЧАСТНИКИ
+  const us=DB.get('p21_users',{});
+  document.getElementById('aUsers').innerHTML=`<div class="card"><h2>Участники</h2>
+    <table><tr><th>Логин</th><th>Код</th><th>Старт</th><th>Прогресс</th><th></th></tr>
+    ${Object.entries(us).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.code}</td><td>${fmt(v.joined)}</td>
+      <td>${Object.keys(v.reports).length}/21</td>
+      <td><button class="mini" onclick="delUser('${esc(k)}')">удалить</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Пока никого нет</td></tr>'}
+    </table></div>`;
+}
+function genCodes(){
+  const n=parseInt(document.getElementById('nCodes').value)||5;
+  const c=DB.get('p21_codes',{});
+  for(let i=0;i<n;i++){ let s; do{ s='XXXX-XXXX'.replace(/X/g,()=> 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]); }while(c[s]); c[s]={used:false,usedBy:null}; }
+  DB.set('p21_codes',c); renderAdmin(); toast(n+' кодов создано');
+}
+function delCode(k){ const c=DB.get('p21_codes',{}); delete c[k]; DB.set('p21_codes',c); renderAdmin(); }
+function saveTasks(){ const t=DB.get('p21_tasks',{});
+  for(let d=1;d<=21;d++) t[d]={desc:document.getElementById('td'+d).value, task:document.getElementById('tt'+d).value};
+  DB.set('p21_tasks',t); toast('Задания сохранены');
+}
+function saveAz(){ DB.set('p21_azM',document.getElementById('azM').value.split('\n').map(s=>s.trim()).filter(Boolean));
+  DB.set('p21_azE',document.getElementById('azE').value.split('\n').map(s=>s.trim()).filter(Boolean)); toast('Списки сохранены'); }
+function addBook(){ const t=document.getElementById('bkT').value.trim(); if(!t){toast('Введите название');return;}
+  const b=DB.get('p21_books',[]); b.push({title:t,url:document.getElementById('bkU').value.trim()}); DB.set('p21_books',b); renderAdmin(); }
+function delBook(i){ const b=DB.get('p21_books',[]); b.splice(i,1); DB.set('p21_books',b); renderAdmin(); }
+function delUser(l){ if(!confirm('Удалить участника '+l+'?'))return; const us=DB.get('p21_users',{}), c=DB.get('p21_codes',{});
+  if(us[l]&&us[l].code) c[us[l].code]={used:false,usedBy:null}; delete us[l]; DB.set('p21_users',us); DB.set('p21_codes',c); renderAdmin(); }
+
+/* ================= СТАРТ ================= */
+if(session && DB.get('p21_users',{})[session]) enter();
+else if(isAdmin) enter();
+else { document.getElementById('authView').style.display='block'; }
+</script>
+</body>
+</html>
