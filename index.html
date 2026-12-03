@@ -277,7 +277,7 @@ function dayView(openD){
    const isLocked=d>un, isToday=d===Math.min(dayNum(u().start)+1,21);
    if(isLocked){env+=`<div class="envelope locked"><div class="env-num">${String(d).padStart(2,'0')}</div><div class="env-sub">откроется позже 🔒</div></div>`;continue;}
    const isOpen=d===openD;
-   env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}" onclick="dayView(${isOpen?'openD':d})">
+   env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}" onclick="dayView(${isOpen?-1:d})"
      <div class="env-flap"></div><div class="seal">${String(d).padStart(2,'0')}</div>
      <div class="env-num">${esc(CONTENT[d-1].t)}</div>
      <div class="env-sub">${dstr(u().start+ (d-1)*864e5)}${d===un?' · сегодня':''}</div>
@@ -309,6 +309,7 @@ function letter(d){
    <h4>Комментарий</h4>
    <textarea id="rep${d}" placeholder="Как прошёл день? Что получилось, что было сложно?" oninput="saveComment(${d},this.value)">${esc(r.comment||'')}</textarea>
    <div class="mt"><button class="btn" onclick="submitRep(${d})">Сохранить отчёт</button> <span id="reps${d}" class="small" style="margin-left:10px;"></span></div>
+   <div class="center mt no-print"><a href="#" onclick="dayView(-1);return false;" style="color:var(--brown);">✉ сложить письмо</a></div>
  </div>`;
 }
 function toggleChk(d,k,on){
