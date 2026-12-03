@@ -48,19 +48,22 @@ header{position:relative; margin-bottom:18px;}
 .streak{margin-top:8px; font-size:13px; color:var(--muted);}
 
 /* ==== ПИСЬМА-КОНВЕРТЫ ==== */
-.envelope{position:relative; background:linear-gradient(135deg,#f3e6c8,#ecdcb4); border:1px solid #ddc998; border-radius:12px; padding:26px 20px 22px; cursor:pointer; margin-bottom:14px; overflow:visible; transition:box-shadow .25s;}
+.envelope{position:relative; background:linear-gradient(135deg,#f3e6c8,#ecdcb4); border:1px solid #ddc998; border-radius:12px; padding:26px 20px 22px; margin-bottom:14px; transition:box-shadow .25s;}
 .envelope:hover{box-shadow:0 4px 16px rgba(140,100,40,.18);}
+.env-top{position:relative; cursor:pointer;}
 .env-flap{position:absolute; top:0; left:0; right:0; height:56px; background:linear-gradient(180deg,#e9d6a8,#f2e4bf); clip-path:polygon(0 0,100% 0,50% 100%); transition:transform .35s; transform-origin:top; z-index:2; border-radius:12px 12px 0 0;}
 .envelope.open .env-flap{transform:rotateX(180deg);}
 .seal{position:absolute; left:50%; top:40px; transform:translateX(-50%); width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#c2543f,var(--wax) 60%,#8c2c20); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; z-index:3; box-shadow:0 3px 8px rgba(120,30,10,.35); border:3px solid #8c2c20; transition:transform .3s;}
 .envelope.open .seal{transform:translateX(-50%) rotate(-14deg) translateY(6px); opacity:.9;}
 .env-num{position:relative; z-index:1; text-align:center; font-size:26px; color:var(--brown-d); margin-top:34px;}
 .env-sub{text-align:center; font-size:13px; color:#8a744f; margin-top:4px; z-index:1; position:relative;}
-.envelope.locked{background:#ece5d5; border-color:#d8ccb2; cursor:default; opacity:.75;}
+.envelope.locked{background:#ece5d5; border-color:#d8ccb2; opacity:.75;}
 .envelope.locked .env-num{color:#a4977c;}
 .envelope.today{border:2px solid var(--gold); box-shadow:0 3px 14px rgba(201,163,92,.3);}
-.letter{margin-top:18px; padding-top:4px; animation:unfold .4s;}
+.letter{position:relative; margin-top:18px; padding-top:4px; animation:unfold .4s;}
 @keyframes unfold{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:none;}}
+.l-close{position:absolute; top:-6px; right:0; width:32px; height:32px; border-radius:50%; background:#fffdf7; border:1px solid #ddc998; color:var(--brown); font-size:16px; line-height:30px; text-align:center; cursor:pointer; z-index:5;}
+.l-close:hover{background:var(--wax); border-color:var(--wax); color:#fff;}
 .letter h3{color:var(--brown); font-size:21px; margin:10px 0 12px;}
 .letter h4{color:var(--brown); font-size:15px; margin:16px 0 8px; letter-spacing:.3px;}
 .letter p{line-height:1.65; font-size:15.5px;}
@@ -102,7 +105,7 @@ header{position:relative; margin-bottom:18px;}
 .center{text-align:center;}
 .mt{margin-top:16px;} .mb{margin-bottom:16px;}
 @media print{
-  .tabbar,.btn,.btn-out,.exit-wrap,.org-link,.no-print{display:none!important;}
+  .tabbar,.btn,.btn-out,.exit-wrap,.org-link,.no-print,.l-close{display:none!important;}
   body{background:#fff;}
   .card{box-shadow:none; border:1px solid #ccc;}
 }
@@ -124,7 +127,7 @@ const ADMIN_PASS = 'praktikum-2024';
 const CONTENT = [
  {t:'Первый шаг', d:'Сегодня мы начинаем путь постоянства в малом. Пророк, мир ему, сказал, что самые любимые дела перед Аллахом — постоянные, пусть и малые. Сегодня просто настройся: ничего сложно не будет, только намерение.', task:'Напиши в отчёте своё намерение: ради чего ты начала этот практикум. Одного предложения достаточно.'},
  {t:'Намерение каждого дня', d:'Постоянство рождается из намерения. Каждое утро, открывая глаза, произноси намерение дня про себя.', task:'Утром, до завтрака, произнеси про себя намерение дня. Вечером отметь, получилось ли вспомнить о нём.'},
- {t:'Утренние азкары', d:'Сегодня начнём утро с поминания Аллаха. Утренний адкар — щит на весь день.', task:'Прочитай утренние азкары из вкладки «Азкары». Отметь галочкой после прочтения.'},
+ {t:'Утренние азкары', d:'Сегодня начнём утро с поминания Аллаха. Утренний азкар — щит на весь день.', task:'Прочитай утренние азкары из вкладки «Азкары». Отметь галочкой после прочтения.'},
  {t:'Вечерние азкары', d:'День заканчивается так же, как начался — с поминания. Вечерние азкары защищают на ночь.', task:'Прочитай вечерние азкары до сна и отметь их во вкладке «Азкары».'},
  {t:'Малое, но каждый день', d:'Самое дорогое перед Аллахом — дело малое, но регулярное. Сегодня подумай, какое маленькое дело ты готова делать все 21 день.', task:'Выбери одно маленькое ежедневное дело (например, 2 ракаата сунны или чтение 10 минут) и запиши его в отчёте.'},
  {t:'Благодарность', d:'Аллах сказал: «Если вы будете благодарны, Я дарую вам ещё больше». Сегодня тренируем благодарное сердце.', task:'Запиши 5 вещей, за которые ты благодарна Аллаху сегодня.'},
@@ -274,12 +277,14 @@ function dayView(openD){
  let env='';
  for(let d=1;d<=21;d++){
    const isLocked=d>un, isToday=d===Math.min(dayNum(u().start)+1,21);
-   if(isLocked){env+=`<div class="envelope locked"><div class="env-num">${String(d).padStart(2,'0')}</div><div class="env-sub">откроется позже 🔒</div></div>`;continue;}
+   if(isLocked){env+=`<div class="envelope locked"><div class="env-top"><div class="env-num">${String(d).padStart(2,'0')}</div><div class="env-sub">откроется позже 🔒</div></div></div>`;continue;}
    const isOpen=d===openD;
-   env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}" onclick="dayView(${isOpen?-1:d})">
-     <div class="env-flap"></div><div class="seal">${String(d).padStart(2,'0')}</div>
-     <div class="env-num">${esc(CONTENT[d-1].t)}</div>
-     <div class="env-sub">${dstr(u().start+ (d-1)*864e5)}${d===un?' · сегодня':''}</div>
+   env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}">
+     <div class="env-top" onclick="dayView(${isOpen?-1:d})">
+       <div class="env-flap"></div><div class="seal">${String(d).padStart(2,'0')}</div>
+       <div class="env-num">${esc(CONTENT[d-1].t)}</div>
+       <div class="env-sub">${dstr(u().start+(d-1)*864e5)}${d===un?' · сегодня':''}</div>
+     </div>
      ${isOpen?letter(d):''}
    </div>`;
  }
@@ -291,11 +296,12 @@ function letter(d){
  let chks='';
  for(let k=1;k<=un;k++){
    const on=(r.checks||[]).includes(k);
-   chks+=`<label class="chk${on?' done':''}" onclick="event.stopPropagation()">
+   chks+=`<label class="chk${on?' done':''}">
      <input type="checkbox" ${on?'checked':''} onchange="toggleChk(${d},${k},this.checked)">
      <span><b>День ${k}.</b> ${esc(CONTENT[k-1].task)}</span></label>`;
  }
- return `<div class="letter" onclick="event.stopPropagation()">
+ return `<div class="letter">
+   <div class="l-close" onclick="dayView(-1)" title="Сложить письмо">✕</div>
    <div class="paper">
      <h3>${esc(CONTENT[d-1].t)}</h3>
      <p>${esc(CONTENT[d-1].d)}</p>
@@ -327,7 +333,7 @@ function submitRep(d){
 
 /* ---------- ТРЕКЕР ---------- */
 function trackerView(){
- const c=checkedDays(), az=u().azkar||{}, today=Math.min(dayNum(u().start)+1,21);
+ const c=checkedDays(), az=u().azkar||{};
  let g='';
  for(let d=1;d<=21;d++){
    const a=az[d]&&az[d].m, e=az[d]&&az[d].e;
@@ -344,6 +350,7 @@ function trackerView(){
 }
 
 /* ---------- АЗКАРЫ ---------- */
+function uz(o){return Array.isArray(o)?o:(o||[]);}
 function azView(){
  const az=u().azkar=uz(u().azkar);
  const d=Math.min(dayNum(u().start)+1,21);
@@ -352,7 +359,6 @@ function azView(){
  return `<div class="card mb"><h3 class="mb" style="color:var(--brown);font-weight:normal;">Утренние азкары — день ${d}</h3>${AZKAR_M.map((t,i)=>row(t,i,'m')).join('')}</div>
  <div class="card"><h3 class="mb" style="color:var(--brown);font-weight:normal;">Вечерние азкары — день ${d}</h3>${AZKAR_E.map((t,i)=>row(t,i,'e')).join('')}</div>`;
 }
-function uz(o){return Array.isArray(o)?o:(o||[]);}
 function azToggle(d,i,k,v){
  const az=u().azkar=uz(u().azkar); const day=uz(az[d]); day.m=uz(day.m); day.e=uz(day.e);
  day[k][i]=v; az[d]=day; u().azkar=az; save();
@@ -371,7 +377,7 @@ function printView(){
  let g='';
  for(let d=1;d<=21;d++)g+=`<div class="tcell" style="border:1px solid #999;border-radius:8px;"><div class="n">${d}</div><div class="marks" style="color:#999;">У&nbsp;☐&nbsp;&nbsp;В&nbsp;☐</div></div>`;
  return `<div class="card"><h2 class="center" style="color:var(--brown);font-weight:normal;">Трекер «Постоянство в малом»</h2>
- <p class="center small mb">У — утренний адкар · В — вечерний адкар · ☑ — задание выполнено</p>
+ <p class="center small mb">У — утренний азкар · В — вечерний азкар · ☑ — задание выполнено</p>
  <div class="tracker">${g}</div></div>
  <div class="center mt no-print"><button class="btn" onclick="window.print()">Распечатать</button></div>`;
 }
