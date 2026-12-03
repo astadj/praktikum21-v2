@@ -440,7 +440,7 @@ function dayView(openD){
    const isOpen=d===openD;
 
    env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}">
-     <div class="env-top" onclick="dayView(${isOpen?-1:d})">
+     <div class="env-top" onclick="showDay(${isOpen?-1:d})">
        <div class="env-flap"></div>
        <div class="seal">${String(d).padStart(2,'0')}</div>
        <div class="env-num">${esc(CONTENT[d-1].t)}</div>
@@ -453,6 +453,7 @@ function dayView(openD){
  return cells()+env+`<div class="nav-days center no-print">Открыто дней: ${un} из 21</div>`;
 }
 
+function letter(d){
  const r=u().reports[d]||{checks:[],comment:''};
  const un=unlocked();
  let chks='';
@@ -463,7 +464,7 @@ function dayView(openD){
      <span><b>День ${k}.</b> ${esc(CONTENT[k-1].task)}</span></label>`;
  }
  return `<div class="letter">
-   <div class="l-close" onclick="dayView(-1)" title="Сложить письмо">✕</div>
+   <div class="l-close" onclick="showDay(-1)" title="Сложить письмо">✕</div>
    <div class="paper">
      <h3>${esc(CONTENT[d-1].t)}</h3>
      <p>${esc(CONTENT[d-1].d)}</p>
@@ -476,8 +477,11 @@ function dayView(openD){
    <h4>Комментарий</h4>
    <textarea id="rep${d}" placeholder="Как прошёл день? Что получилось, что было сложно?" oninput="saveComment(${d},this.value)">${esc(r.comment||'')}</textarea>
    <div class="mt"><button class="btn" onclick="submitRep(${d})">Сохранить отчёт</button> <span id="reps${d}" class="small" style="margin-left:10px;"></span></div>
-   <div class="center mt no-print"><a href="#" onclick="dayView(-1);return false;" style="color:var(--brown);">✉ сложить письмо</a></div>
+   <div class="center mt no-print"><a href="#" onclick="showDay(-1);return false;" style="color:var(--brown);">✉ сложить письмо</a></div>
  </div>`;
+}
+function showDay(d){
+ $('#app').innerHTML=header()+tabs()+dayView(d);
 }
 function toggleChk(d,k,on){
  const r=u().reports[d]=u().reports[d]||{checks:[],comment:''};
