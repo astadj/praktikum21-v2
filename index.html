@@ -277,7 +277,7 @@ function dayView(openD){
    const isLocked=d>un, isToday=d===Math.min(dayNum(u().start)+1,21);
    if(isLocked){env+=`<div class="envelope locked"><div class="env-num">${String(d).padStart(2,'0')}</div><div class="env-sub">откроется позже 🔒</div></div>`;continue;}
    const isOpen=d===openD;
-   env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}" onclick="dayView(${isOpen?-1:d})"
+   env+=`<div class="envelope${isOpen?' open':''}${isToday?' today':''}" onclick="dayView(${isOpen?-1:d})">
      <div class="env-flap"></div><div class="seal">${String(d).padStart(2,'0')}</div>
      <div class="env-num">${esc(CONTENT[d-1].t)}</div>
      <div class="env-sub">${dstr(u().start+ (d-1)*864e5)}${d===un?' · сегодня':''}</div>
