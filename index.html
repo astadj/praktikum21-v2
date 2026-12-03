@@ -124,7 +124,7 @@ const ADMIN_PASS = 'praktikum-2024';
 // Пиши своими словами, это черновики.
 const CONTENT = [
  {t:'Первый шаг', d:'Сегодня мы начинаем путь постоянства в малом. Пророк, мир ему, сказал, что самые любимые дела перед Аллахом — постоянные, пусть и малые. Сегодня просто настройся: ничего сложно не будет, только намерение.', task:'Напиши в отчёте своё намерение: ради чего ты начала этот практикум. Одного предложения достаточно.'},
- {t:'Намерение каждого дня', d:'Постоянство рождается из намерения. Каждое утро, открывая глаза, произноси intention дня про себя.', task:'Утром, до завтрака, произнеси про себя намерение дня. Вечером отметь, получилось ли вспомнить о нём.'},
+ {t:'Намерение каждого дня', d:'Постоянство рождается из намерения. Каждое утро, открывая глаза, произноси намерение дня про себя.', task:'Утром, до завтрака, произнеси про себя намерение дня. Вечером отметь, получилось ли вспомнить о нём.'},
  {t:'Утренние азкары', d:'Сегодня начнём утро с поминания Аллаха. Утренний адкар — щит на весь день.', task:'Прочитай утренние азкары из вкладки «Азкары». Отметь галочкой после прочтения.'},
  {t:'Вечерние азкары', d:'День заканчивается так же, как начался — с поминания. Вечерние азкары защищают на ночь.', task:'Прочитай вечерние азкары до сна и отметь их во вкладке «Азкары».'},
  {t:'Малое, но каждый день', d:'Самое дорогое перед Аллахом — дело малое, но регулярное. Сегодня подумай, какое маленькое дело ты готова делать все 21 день.', task:'Выбери одно маленькое ежедневное дело (например, 2 ракаата сунны или чтение 10 минут) и запиши его в отчёте.'},
@@ -271,6 +271,7 @@ function cells(){
 /* ---------- МОЙ ДЕНЬ: ПИСЬМА ---------- */
 function dayView(openD){
  if(openD===undefined) openD=Math.min(unlocked(),21);
+ if(openD===-1) openD=0;
  const un=unlocked();
  let env='';
  for(let d=1;d<=21;d++){
@@ -345,6 +346,7 @@ function trackerView(){
 }
 
 /* ---------- АЗКАРЫ ---------- */
+function uz(o){return Array.isArray(o)?o:(o||[]);}
 function azView(){
  const az=u().azkar=uz(u().azkar);
  const d=Math.min(dayNum(u().start)+1,21);
@@ -353,7 +355,6 @@ function azView(){
  return `<div class="card mb"><h3 class="mb" style="color:var(--brown);font-weight:normal;">Утренние азкары — день ${d}</h3>${AZKAR_M.map((t,i)=>row(t,i,'m')).join('')}</div>
  <div class="card"><h3 class="mb" style="color:var(--brown);font-weight:normal;">Вечерние азкары — день ${d}</h3>${AZKAR_E.map((t,i)=>row(t,i,'e')).join('')}</div>`;
 }
-function uz(o){return Array.isArray(o)?o:(o||[]);}
 function azToggle(d,i,k,v){
  const az=u().azkar=uz(u().azkar); const day=uz(az[d]); day.m=uz(day.m); day.e=uz(day.e);
  day[k][i]=v; az[d]=day; u().azkar=az; save();
@@ -420,7 +421,6 @@ function orgPanel(){
      let reps='';
      Object.keys(uu.reports||{}).map(Number).sort((a,b)=>a-b).forEach(d=>{
        const r=uu.reports[d];
-       const ch=(CONTENT.length?CONTENT:[]); 
        const marks=CONTENT.map((_,i)=>i+1).map(k=>`<span class="${r.checks&&r.checks.includes(k)?'ok':'no'}">${r.checks&&r.checks.includes(k)?'✓':'✗'} день ${k}</span>`).join(' · ');
        reps+=`<div class="rep-line"><b>День ${d}:</b> ${marks}${r.comment?`<br><i>«${esc(r.comment)}»</i>`:''}</div>`;
      });
