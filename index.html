@@ -50,7 +50,6 @@ header{position:relative; margin-bottom:18px;}
 /* ==== ПИСЬМА-КОНВЕРТЫ ==== */
 .envelope{position:relative; background:linear-gradient(135deg,#f3e6c8,#ecdcb4); border:1px solid #ddc998; border-radius:12px; padding:26px 20px 22px; cursor:pointer; margin-bottom:14px; overflow:visible; transition:box-shadow .25s;}
 .envelope:hover{box-shadow:0 4px 16px rgba(140,100,40,.18);}
-.envelope::before{content:''; position:absolute; top:0; left:0; right:0; height:0; border-left:50% solid transparent; border-right:50% solid transparent;}
 .env-flap{position:absolute; top:0; left:0; right:0; height:56px; background:linear-gradient(180deg,#e9d6a8,#f2e4bf); clip-path:polygon(0 0,100% 0,50% 100%); transition:transform .35s; transform-origin:top; z-index:2; border-radius:12px 12px 0 0;}
 .envelope.open .env-flap{transform:rotateX(180deg);}
 .seal{position:absolute; left:50%; top:40px; transform:translateX(-50%); width:56px; height:56px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#c2543f,var(--wax) 60%,#8c2c20); color:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; z-index:3; box-shadow:0 3px 8px rgba(120,30,10,.35); border:3px solid #8c2c20; transition:transform .3s;}
@@ -271,7 +270,6 @@ function cells(){
 /* ---------- МОЙ ДЕНЬ: ПИСЬМА ---------- */
 function dayView(openD){
  if(openD===undefined) openD=Math.min(unlocked(),21);
- if(openD===-1) openD=0;
  const un=unlocked();
  let env='';
  for(let d=1;d<=21;d++){
@@ -346,7 +344,6 @@ function trackerView(){
 }
 
 /* ---------- АЗКАРЫ ---------- */
-function uz(o){return Array.isArray(o)?o:(o||[]);}
 function azView(){
  const az=u().azkar=uz(u().azkar);
  const d=Math.min(dayNum(u().start)+1,21);
@@ -355,6 +352,7 @@ function azView(){
  return `<div class="card mb"><h3 class="mb" style="color:var(--brown);font-weight:normal;">Утренние азкары — день ${d}</h3>${AZKAR_M.map((t,i)=>row(t,i,'m')).join('')}</div>
  <div class="card"><h3 class="mb" style="color:var(--brown);font-weight:normal;">Вечерние азкары — день ${d}</h3>${AZKAR_E.map((t,i)=>row(t,i,'e')).join('')}</div>`;
 }
+function uz(o){return Array.isArray(o)?o:(o||[]);}
 function azToggle(d,i,k,v){
  const az=u().azkar=uz(u().azkar); const day=uz(az[d]); day.m=uz(day.m); day.e=uz(day.e);
  day[k][i]=v; az[d]=day; u().azkar=az; save();
