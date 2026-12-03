@@ -184,8 +184,8 @@ const dayNum=ts=>{const a=new Date(ts),b=new Date();a.setHours(0,0,0,0);b.setHou
 
 let DB=JSON.parse(localStorage.getItem('pk21_db')||'{"users":{},"codes":[]}');
 const save=()=>localStorage.setItem('pk21_db',JSON.stringify(DB));
-let me=sessionStorage.getItem('pk21_user');
-let isAdmin=sessionStorage.getItem('pk21_admin')==='1';
+let me=localStorage.getItem('pk21_user');
+let isAdmin=localStorage.getItem('pk21_admin')==='1';
 let tab='day';
 
 function u(){return DB.users[me];}
@@ -237,14 +237,14 @@ function doReg(){
  if(code.used) return regScreen('Этот код уже использован.');
  code.used=l;
  DB.users[l]={pass:p,start:Date.now(),reports:{},azkar:{}};
- save(); me=l; sessionStorage.setItem('pk21_user',l); tab='day'; app();
+ save(); me=l; localStorage.setItem('pk21_user',l); tab='day'; app();
 }
 function doLogin(){
  const l=$('#li').value.trim(),p=$('#lp').value;
- if(DB.users[l]&&DB.users[l].pass===p){me=l;sessionStorage.setItem('pk21_user',l);tab='day';app();}
+ if(DB.users[l]&&DB.users[l].pass===p){me=l;localStorage.setItem('pk21_user',l);tab='day';app();}
  else loginScreen('Неверный логин или пароль.');
 }
-function logout(){me=null;isAdmin=false;sessionStorage.removeItem('pk21_user');sessionStorage.removeItem('pk21_admin');loginScreen();}
+function logout(){me=null;isAdmin=false;localStorage.removeItem('pk21_user');localStorage.removeItem('pk21_admin');loginScreen();}
 
 /* ---------- ШАПКА ---------- */
 function header(){
@@ -398,7 +398,7 @@ function orgScreen(msg){
  <div class="center"><a href="#" onclick="loginScreen();return false;" style="color:var(--brown);">← на главную</a></div>`;
 }
 function orgLogin(){
- if($('#op').value===ADMIN_PASS){isAdmin=true;sessionStorage.setItem('pk21_admin','1');orgPanel();}
+ if($('#op').value===ADMIN_PASS){isAdmin=true;localStorage.setItem('pk21_admin','1');orgPanel();}
  else orgScreen('Неверный пароль.');
 }
 function orgPanel(){
@@ -432,7 +432,7 @@ function orgPanel(){
  $('#app').innerHTML=`<header><h1>Панель организатора</h1><div class="exit-wrap"><button class="btn-out" onclick="logout()">Выйти</button></div></header>
  <div class="tabbar">${tabsO.map(x=>`<button class="tab${orgTab===x[0]?' active':''}" onclick="orgTab='${x[0]}';orgPanel()">${x[1]}</button>`).join('')}</div>
  <div class="card">${body}</div>
- <div class="center mt"><a href="#" onclick="isAdmin=false;sessionStorage.removeItem('pk21_admin');loginScreen();return false;" style="color:var(--muted);">выйти из панели</a></div>`;
+ <div class="center mt"><a href="#" onclick="isAdmin=false;localStorage.removeItem('pk21_admin');loginScreen();return false;" style="color:var(--muted);">выйти из панели</a></div>`;
 }
 function checkedDaysOf(uu){const s=new Set();Object.values(uu.reports||{}).forEach(r=>(r.checks||[]).forEach(d=>s.add(d)));return s;}
 function genCode(){
